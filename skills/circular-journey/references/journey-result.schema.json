@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Circular journey result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "skill_name", "material_card_id", "card_version", "ledger_revision", "generated_at", "result_status", "outcome_event_id", "journey_entries", "private_story", "share_scope", "share_text", "photo_caption_drafts", "questions", "status_reason", "requires_user_confirmation"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "skill_name": {"const": "circular-journey"},
+    "material_card_id": {"type": "string", "minLength": 1},
+    "card_version": {"type": "integer", "minimum": 1},
+    "ledger_revision": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string", "minLength": 1},
+    "result_status": {"enum": ["ready", "needs_information", "needs_human_review", "no_match", "stale_data"]},
+    "outcome_event_id": {"type": ["string", "null"]},
+    "journey_entries": {"type": "array", "items": {"$ref": "#/$defs/journey_entry"}},
+    "private_story": {"type": ["string", "null"]},
+    "share_scope": {"enum": ["private", "community", "public"]},
+    "share_text": {"type": ["string", "null"]},
+    "photo_caption_drafts": {"type": "array", "items": {"$ref": "#/$defs/photo_caption"}},
+    "questions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "status_reason": {"type": ["string", "null"]},
+    "requires_user_confirmation": {"const": true}
+  },
+  "$defs": {
+    "journey_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "event_type", "occurred_at", "summary", "source_record_id"],
+      "properties": {
+        "event_id": {"type": "string", "minLength": 1},
+        "event_type": {"enum": ["route_selected", "reserved", "enrolled", "canceled", "collection_completed", "exchange_completed", "repair_completed", "workshop_completed", "reuse_completed"]},
+        "occurred_at": {"type": "string", "minLength": 1},
+        "summary": {"type": "string", "minLength": 1},
+        "source_record_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "photo_caption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "caption", "requires_confirmation"],
+      "properties": {
+        "asset_id": {"type": "string", "minLength": 1},
+        "caption": {"type": "string", "minLength": 1},
+        "requires_confirmation": {"const": true}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"result_status": {"const": "ready"}}}, "then": {"properties": {"outcome_event_id": {"type": "string", "minLength": 1}, "journey_entries": {"minItems": 1}, "private_story": {"type": "string", "minLength": 1}, "questions": {"maxItems": 0}}}},
+    {"if": {"properties": {"result_status": {"enum": ["needs_information", "needs_human_review", "no_match", "stale_data"]}}}, "then": {"properties": {"outcome_event_id": {"type": "null"}, "journey_entries": {"maxItems": 0}, "private_story": {"type": "null"}, "share_scope": {"const": "private"}, "share_text": {"type": "null"}, "photo_caption_drafts": {"maxItems": 0}, "status_reason": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"result_status": {"const": "needs_information"}}}, "then": {"properties": {"questions": {"minItems": 1}}}},
+    {"if": {"properties": {"share_scope": {"const": "private"}}}, "then": {"properties": {"share_text": {"type": "null"}}}},
+    {"if": {"properties": {"result_status": {"const": "ready"}, "share_scope": {"enum": ["community", "public"]}}}, "then": {"properties": {"share_text": {"type": "string", "minLength": 1}}}}
+  ]
+}

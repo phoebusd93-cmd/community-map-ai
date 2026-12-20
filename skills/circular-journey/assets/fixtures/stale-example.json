@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "circular-journey",
+  "material_card_id": "example-card-paperbox",
+  "card_version": 2,
+  "ledger_revision": 3,
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "stale_data",
+  "outcome_event_id": null,
+  "journey_entries": [],
+  "private_story": null,
+  "share_scope": "private",
+  "share_text": null,
+  "photo_caption_drafts": [],
+  "questions": [],
+  "status_reason": "材料卡或事件日志已有更新，需读取当前有效事件后重新生成。",
+  "requires_user_confirmation": true
+}

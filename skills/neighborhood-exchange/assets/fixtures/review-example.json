@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "neighborhood-exchange",
+  "intent": "match_demand",
+  "material_card_id": "example-card-battery",
+  "card_version": 1,
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "needs_human_review",
+  "listing_draft": null,
+  "matches": [],
+  "message_draft": null,
+  "questions": [],
+  "status_reason": "该材料卡尚待人工判断，不能作为普通邻里交换物匹配。",
+  "requires_user_confirmation": true
+}

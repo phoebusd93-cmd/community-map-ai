@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "workshop-learning",
+  "mode": "step_help",
+  "course_ref": {"course_id": "example-course-paperbox", "course_version": "1", "updated_at": "2026-12-09T10:00:00+08:00"},
+  "enrollment_id": "example-enrollment-1",
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "ready",
+  "material_card_refs": [{"material_card_id": "example-card-paperbox", "card_version": 1, "display_id": "001"}],
+  "preparation_items": [],
+  "step_answer": {
+    "step_id": "step-03",
+    "explanation": "按课程的第三步，将纸盒侧边沿原有折线向内折，使两侧边缘对齐。",
+    "completion_check": "两侧边缘对齐，纸盒能平稳放置。",
+    "instructor_required": false,
+    "instructor_reason": null
+  },
+  "questions": [],
+  "status_reason": null,
+  "next_action": "完成后按课程页面继续；当前步骤不会自动标记完成"
+}

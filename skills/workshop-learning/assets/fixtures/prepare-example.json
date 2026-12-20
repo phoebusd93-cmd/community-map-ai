@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "workshop-learning",
+  "mode": "prepare",
+  "course_ref": {"course_id": "example-course-paperbox", "course_version": "1", "updated_at": "2026-12-09T10:00:00+08:00"},
+  "enrollment_id": "example-enrollment-1",
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "ready",
+  "material_card_refs": [{"material_card_id": "example-card-paperbox", "card_version": 1, "display_id": "001"}],
+  "preparation_items": [
+    {"requirement_id": "req-paperbox", "category": "material", "requirement_level": "required", "item": "完整纸盒 2 个", "availability": "missing", "note": "已确认 1 个，还缺 1 个；联系课程方确认是否可补齐。"},
+    {"requirement_id": "req-scissors", "category": "tool", "requirement_level": "required", "item": "剪刀", "availability": "course_provided", "note": "课程记录显示由工坊提供。"}
+  ],
+  "step_answer": null,
+  "questions": [],
+  "status_reason": null,
+  "next_action": "补齐纸盒或联系课程方确认材料安排"
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "assessment.schema.json",
+  "title": "材料识别与初评输出 1.1",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1.1" },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "input_request": {
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    }
+  },
+  "required": ["schema_version", "items"],
+  "additionalProperties": false,
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "anyOf": [
+            { "type": "string" },
+            { "type": "null" }
+          ]
+        },
+        "basis": {
+          "enum": ["visible", "user_provided", "inferred", "unknown"]
+        },
+        "evidence": { "type": "string" }
+      },
+      "required": ["value", "basis", "evidence"],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source_images": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "item_name": { "$ref": "#/$defs/evidence" },
+        "material": { "$ref": "#/$defs/evidence" },
+        "quantity": { "$ref": "#/$defs/evidence" },
+        "dimensions": { "$ref": "#/$defs/evidence" },
+        "condition": { "$ref": "#/$defs/evidence" },
+        "cleanliness": { "$ref": "#/$defs/evidence" },
+        "appearance": { "$ref": "#/$defs/evidence" },
+        "reusable_features": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence" }
+        },
+        "preprocessing": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "human_review_required": { "type": "boolean" },
+        "clarification_needed": { "type": "boolean" },
+        "assessment_status": {
+          "enum": ["assessed", "needs_information", "needs_human_review"]
+        },
+        "risk_notes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence" },
+          "minItems": 1
+        },
+        "questions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        },
+        "conflicts": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "source_images",
+        "item_name",
+        "material",
+        "quantity",
+        "dimensions",
+        "condition",
+        "cleanliness",
+        "reusable_features",
+        "preprocessing",
+        "human_review_required",
+        "clarification_needed",
+        "assessment_status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

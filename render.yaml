@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: community-map-ai
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DAILY_LIMIT
+        value: "30"
+      - key: DATA_DIR
+        value: /tmp/community-ai

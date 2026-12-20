@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "community-route",
+  "material_card_id": "example-card-battery",
+  "card_version": 1,
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "needs_human_review",
+  "routes": [],
+  "questions": [],
+  "status_reason": "该材料卡处于待人工判断，尚无适用的人工处置结论，普通路线暂停。"
+}

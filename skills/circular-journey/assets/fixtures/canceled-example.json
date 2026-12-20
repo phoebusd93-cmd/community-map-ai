@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "circular-journey",
+  "material_card_id": "example-card-paperbox",
+  "card_version": 1,
+  "ledger_revision": 2,
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "no_match",
+  "outcome_event_id": null,
+  "journey_entries": [],
+  "private_story": null,
+  "share_scope": "private",
+  "share_text": null,
+  "photo_caption_drafts": [],
+  "questions": [],
+  "status_reason": "交换预约已取消，尚无已核验的交接完成事件。",
+  "requires_user_confirmation": true
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "community-route",
+  "material_card_id": "example-card-paperbox",
+  "card_version": 1,
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "ready",
+  "routes": [
+    {
+      "route_type": "workshop",
+      "source_ref": {
+        "record_type": "Course",
+        "record_id": "example-course-paperbox",
+        "updated_at": "2026-12-09T10:00:00+08:00"
+      },
+      "map_point_id": "example-point-1",
+      "public_location": "示例社区工坊",
+      "eligibility_basis": "示例课程记录明确接收已核对的完整纸盒，数量要求为 1 个",
+      "reason": "材料卡中有 1 个完整纸盒，与该课程的材料要求相符",
+      "next_action": "查看示例课程详情并核对剩余名额",
+      "time_note": "示例课程时间由应用提供",
+      "distance_note": null
+    },
+    {
+      "route_type": "exchange",
+      "source_ref": {
+        "record_type": "Listing",
+        "record_id": "example-demand-1",
+        "updated_at": "2026-12-09T10:00:00+08:00"
+      },
+      "map_point_id": null,
+      "public_location": "示例社区",
+      "eligibility_basis": "示例需求需要 2 个纸盒，应用已核对交换资格与数量",
+      "reason": "材料卡与当前需求的品类和数量相符",
+      "next_action": "查看需求详情并由用户决定是否联系",
+      "time_note": null,
+      "distance_note": null
+    },
+    {
+      "route_type": "creative_reuse",
+      "source_ref": {
+        "record_type": "AppAction",
+        "record_id": "example-creative-reuse-entry",
+        "updated_at": "2026-12-09T10:00:00+08:00"
+      },
+      "map_point_id": null,
+      "public_location": null,
+      "eligibility_basis": "应用已将当前材料卡确认为可用于自主制作",
+      "reason": "该材料可以进入自主改造方案选择",
+      "next_action": "打开创意改造方案",
+      "time_note": null,
+      "distance_note": null
+    }
+  ],
+  "questions": [],
+  "status_reason": null
+}

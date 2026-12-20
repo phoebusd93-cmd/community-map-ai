@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "workshop-learning",
+  "mode": "step_help",
+  "course_ref": {"course_id": "example-course-paperbox", "course_version": "1", "updated_at": "2026-12-09T10:00:00+08:00"},
+  "enrollment_id": "example-enrollment-1",
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "needs_human_review",
+  "material_card_refs": [{"material_card_id": "example-card-paperbox", "card_version": 1, "display_id": "001"}],
+  "preparation_items": [],
+  "step_answer": null,
+  "questions": [],
+  "status_reason": "课程的裁切步骤规定由现场老师操作；材料边缘已出现破损，需要老师先检查。",
+  "next_action": "暂停该步骤并请现场老师检查材料"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "neighborhood-exchange",
+  "intent": "message_draft",
+  "material_card_id": "example-card-paperbox",
+  "card_version": 1,
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "ready",
+  "listing_draft": null,
+  "matches": [],
+  "message_draft": {
+    "target_ref": {"record_type": "Listing", "record_id": "example-demand-1"},
+    "text": "你好，我有 2 个带轻微折痕的纸盒。请问还需要吗？如果合适，可以在平台上商量交接方式。",
+    "conversation_stage": "initial_contact"
+  },
+  "questions": [],
+  "status_reason": null,
+  "requires_user_confirmation": true
+}

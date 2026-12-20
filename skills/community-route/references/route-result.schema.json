@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Community route recommendation result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "skill_name", "material_card_id", "card_version", "generated_at", "result_status", "routes", "questions", "status_reason"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "skill_name": {"const": "community-route"},
+    "material_card_id": {"type": "string", "minLength": 1},
+    "card_version": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string", "minLength": 1},
+    "result_status": {"enum": ["ready", "needs_information", "needs_human_review", "no_match", "stale_data"]},
+    "routes": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/route"}
+    },
+    "questions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "status_reason": {"type": ["string", "null"]}
+  },
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "record_id", "updated_at"],
+      "properties": {
+        "record_type": {"enum": ["Station", "Listing", "Mission", "Course", "AppAction"]},
+        "record_id": {"type": "string", "minLength": 1},
+        "updated_at": {"type": "string", "minLength": 1}
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["route_type", "source_ref", "map_point_id", "public_location", "eligibility_basis", "reason", "next_action", "time_note", "distance_note"],
+      "properties": {
+        "route_type": {"enum": ["exchange", "donate", "repair", "workshop", "creative_reuse", "collection", "safe_collection"]},
+        "source_ref": {"$ref": "#/$defs/source_ref"},
+        "map_point_id": {"type": ["string", "null"]},
+        "public_location": {"type": ["string", "null"]},
+        "eligibility_basis": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1},
+        "next_action": {"type": "string", "minLength": 1},
+        "time_note": {"type": ["string", "null"]},
+        "distance_note": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"result_status": {"const": "ready"}}}, "then": {"properties": {"routes": {"minItems": 1}, "questions": {"maxItems": 0}}}},
+    {"if": {"properties": {"result_status": {"enum": ["needs_information", "needs_human_review", "no_match", "stale_data"]}}}, "then": {"properties": {"routes": {"maxItems": 0}, "status_reason": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"result_status": {"const": "needs_information"}}}, "then": {"properties": {"questions": {"minItems": 1}}}}
+  ]
+}

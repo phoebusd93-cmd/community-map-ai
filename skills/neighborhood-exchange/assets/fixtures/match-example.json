@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "neighborhood-exchange",
+  "intent": "match_demand",
+  "material_card_id": "example-card-paperbox",
+  "card_version": 1,
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "ready",
+  "listing_draft": null,
+  "matches": [
+    {
+      "source_ref": {
+        "record_type": "Listing",
+        "record_id": "example-demand-1",
+        "updated_at": "2026-12-09T10:00:00+08:00"
+      },
+      "match_reason": "示例需求需要 2 个可使用的纸盒，与已核对材料卡相符",
+      "conditions_to_confirm": ["由双方在平台确认交接方式"],
+      "public_area": "示例社区",
+      "next_action": "查看需求详情并由用户决定是否联系"
+    }
+  ],
+  "message_draft": null,
+  "questions": [],
+  "status_reason": null,
+  "requires_user_confirmation": true
+}

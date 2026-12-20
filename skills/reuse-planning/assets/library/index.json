@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "entries": [
+    {
+      "tutorial_id": "HC-001",
+      "version": "0.2-text-adapted",
+      "name": "旧纸盒改造桌面收纳盒",
+      "path": "HC-001.md",
+      "material_tags": [
+        "纸盒",
+        "鞋盒",
+        "快递纸盒"
+      ],
+      "purpose_tags": [
+        "收纳"
+      ],
+      "source_kind": "library",
+      "validation": "untested",
+      "publication_status": "draft",
+      "usable_as_reference": true,
+      "review_required": true
+    }
+  ]
+}

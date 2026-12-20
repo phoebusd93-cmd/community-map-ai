@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workshop learning result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "skill_name", "mode", "course_ref", "enrollment_id", "generated_at", "result_status", "material_card_refs", "preparation_items", "step_answer", "questions", "status_reason", "next_action"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "skill_name": {"const": "workshop-learning"},
+    "mode": {"enum": ["prepare", "step_help"]},
+    "course_ref": {"$ref": "#/$defs/course_ref"},
+    "enrollment_id": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "minLength": 1},
+    "result_status": {"enum": ["ready", "needs_information", "needs_human_review", "no_match", "stale_data"]},
+    "material_card_refs": {"type": "array", "items": {"$ref": "#/$defs/material_card_ref"}},
+    "preparation_items": {"type": "array", "items": {"$ref": "#/$defs/preparation_item"}},
+    "step_answer": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/step_answer"}]},
+    "questions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "status_reason": {"type": ["string", "null"]},
+    "next_action": {"type": ["string", "null"]}
+  },
+  "$defs": {
+    "course_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["course_id", "course_version", "updated_at"],
+      "properties": {
+        "course_id": {"type": "string", "minLength": 1},
+        "course_version": {"type": "string", "minLength": 1},
+        "updated_at": {"type": "string", "minLength": 1}
+      }
+    },
+    "material_card_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["material_card_id", "card_version", "display_id"],
+      "properties": {
+        "material_card_id": {"type": "string", "minLength": 1},
+        "card_version": {"type": "integer", "minimum": 1},
+        "display_id": {"type": "string", "pattern": "^[0-9]{3,}$"}
+      }
+    },
+    "preparation_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement_id", "category", "requirement_level", "item", "availability", "note"],
+      "properties": {
+        "requirement_id": {"type": "string", "minLength": 1},
+        "category": {"enum": ["material", "tool", "logistics", "safety"]},
+        "requirement_level": {"enum": ["required", "optional", "info"]},
+        "item": {"type": "string", "minLength": 1},
+        "availability": {"enum": ["confirmed", "course_provided", "missing", "to_confirm"]},
+        "note": {"type": ["string", "null"]}
+      }
+    },
+    "step_answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step_id", "explanation", "completion_check", "instructor_required", "instructor_reason"],
+      "properties": {
+        "step_id": {"type": "string", "minLength": 1},
+        "explanation": {"type": "string", "minLength": 1},
+        "completion_check": {"type": ["string", "null"]},
+        "instructor_required": {"type": "boolean"},
+        "instructor_reason": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {"if": {"properties": {"instructor_required": {"const": true}}}, "then": {"properties": {"instructor_reason": {"type": "string", "minLength": 1}}}}
+      ]
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"result_status": {"const": "ready"}, "mode": {"const": "prepare"}}}, "then": {"properties": {"step_answer": {"type": "null"}, "questions": {"maxItems": 0}}}},
+    {"if": {"properties": {"result_status": {"const": "ready"}, "mode": {"const": "step_help"}}}, "then": {"properties": {"step_answer": {"$ref": "#/$defs/step_answer"}, "questions": {"maxItems": 0}}}},
+    {"if": {"properties": {"result_status": {"const": "needs_information"}}}, "then": {"properties": {"step_answer": {"type": "null"}, "questions": {"minItems": 1}, "status_reason": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"result_status": {"enum": ["needs_human_review", "no_match", "stale_data"]}}}, "then": {"properties": {"step_answer": {"type": "null"}, "status_reason": {"type": "string", "minLength": 1}}}}
+  ]
+}

@@ -1,0 +1,1181 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "mode": {
+      "enum": [
+        "live",
+        "demo"
+      ]
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "needs_info",
+        "material_attention",
+        "plans_ready",
+        "tutorial_ready",
+        "answer_ready",
+        "no_match",
+        "recycling_search_ready",
+        "error"
+      ]
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/material"
+      }
+    },
+    "user_profile": {
+      "type": "object",
+      "properties": {
+        "creator": {
+          "enum": [
+            null,
+            "亲子",
+            "成人",
+            "青少年"
+          ]
+        },
+        "child_age_band": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "teen_age": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adult_help": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "time_budget": {
+          "enum": [
+            null,
+            "15分钟内",
+            "15～30分钟",
+            "30～60分钟",
+            "不限"
+          ]
+        },
+        "time_basis": {
+          "enum": [
+            "elapsed",
+            "hands_on"
+          ]
+        },
+        "tools": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "purpose": {
+          "enum": [
+            null,
+            "收纳",
+            "装饰",
+            "种植辅助",
+            "亲子手工",
+            "都可以"
+          ]
+        }
+      },
+      "required": [
+        "creator",
+        "child_age_band",
+        "teen_age",
+        "adult_help",
+        "time_budget",
+        "time_basis",
+        "tools",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "required",
+          "options"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/plan"
+      }
+    },
+    "selected_plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/plan"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tutorial": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/tutorial"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "image_jobs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/image_job"
+      }
+    },
+    "answer": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tutorial_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tutorial_version": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "step_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "requires_revision": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "text",
+            "tutorial_id",
+            "tutorial_version",
+            "step_id",
+            "requires_revision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recycling": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string",
+              "minLength": 1
+            },
+            "district": {
+              "type": "string",
+              "minLength": 1
+            },
+            "item_category": {
+              "type": "string",
+              "minLength": 1
+            },
+            "query": {
+              "type": "string",
+              "minLength": 1
+            },
+            "search_url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "verified_points": {
+              "const": false
+            }
+          },
+          "required": [
+            "city",
+            "district",
+            "item_category",
+            "query",
+            "search_url",
+            "verified_points"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "retryable"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode",
+    "session_id",
+    "request_id",
+    "input_revision",
+    "status",
+    "materials",
+    "user_profile",
+    "questions",
+    "plans",
+    "selected_plan",
+    "tutorial",
+    "image_jobs",
+    "answer",
+    "recycling",
+    "issues",
+    "error"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "方案与教程阶段响应 v1.0.0",
+  "$defs": {
+    "material": {
+      "type": "object",
+      "properties": {
+        "material_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "material_description": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "appearance": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reusable_features": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "quantity": {
+          "type": "object",
+          "properties": {
+            "raw": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "min": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "kind": {
+              "enum": [
+                "exact",
+                "lower_bound",
+                "upper_bound",
+                "range",
+                "estimate",
+                "unknown"
+              ]
+            },
+            "source": {
+              "enum": [
+                "recognition",
+                "user_confirmed",
+                "demo_assumption"
+              ]
+            }
+          },
+          "required": [
+            "raw",
+            "min",
+            "max",
+            "unit",
+            "kind",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        "dimensions_raw": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dimensions_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "risk_notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preprocessing": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_record": {
+          "type": "object"
+        },
+        "eligibility": {
+          "enum": [
+            null,
+            "eligible",
+            "needs_review",
+            "excluded"
+          ]
+        },
+        "source_images": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "assessment_status": {
+          "enum": [
+            "assessed",
+            "needs_information",
+            "needs_human_review"
+          ]
+        },
+        "human_review_required": {
+          "type": "boolean"
+        },
+        "clarification_needed": {
+          "type": "boolean"
+        },
+        "assessment_record": {
+          "$ref": "assessment.schema.json#/$defs/item"
+        }
+      },
+      "required": [
+        "material_id",
+        "name",
+        "material_description",
+        "appearance",
+        "reusable_features",
+        "quantity",
+        "dimensions_raw",
+        "dimensions_scope",
+        "condition",
+        "risk_notes",
+        "preprocessing",
+        "raw_record",
+        "eligibility"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "match_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "participation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "difficulty": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "enum": [
+                "简单",
+                "中等",
+                "较难"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "level",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "branch_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "material_usage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "material_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "material_id",
+              "amount",
+              "unit",
+              "purpose"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "equipment": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "equipment_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "amount": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "required",
+                  "conditional",
+                  "optional",
+                  "repair_only"
+                ]
+              },
+              "needed": {
+                "type": "boolean"
+              },
+              "available": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "substitution": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "equipment_id",
+              "name",
+              "amount",
+              "role",
+              "needed",
+              "available",
+              "condition",
+              "substitution"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "operation_minutes": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "min",
+                "max"
+              ],
+              "additionalProperties": false
+            },
+            "wait_minutes": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "min",
+                "max"
+              ],
+              "additionalProperties": false
+            },
+            "elapsed_minutes": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "min",
+                "max"
+              ],
+              "additionalProperties": false
+            },
+            "is_estimate": {
+              "type": "boolean"
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "operation_minutes",
+            "wait_minutes",
+            "elapsed_minutes",
+            "is_estimate",
+            "basis"
+          ],
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "library",
+                "ai_generated",
+                "library_adapted"
+              ]
+            },
+            "tutorial_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tutorial_version": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "tutorial_id",
+            "tutorial_version",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "validation": {
+          "enum": [
+            "untested",
+            "tested_with_record"
+          ]
+        },
+        "validation_record": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "plan_id",
+        "plan_version",
+        "name",
+        "purpose",
+        "tags",
+        "match_reason",
+        "audience",
+        "participation",
+        "difficulty",
+        "branch_id",
+        "material_usage",
+        "equipment",
+        "time",
+        "source",
+        "validation",
+        "validation_record",
+        "outline"
+      ],
+      "additionalProperties": false
+    },
+    "tutorial": {
+      "type": "object",
+      "properties": {
+        "tutorial_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tutorial_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "plan_snapshot": {
+          "$ref": "#/$defs/plan"
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overview": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preprocessing": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uses": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "position_direction": {
+                "type": "string",
+                "minLength": 1
+              },
+              "completion_criteria": {
+                "type": "string",
+                "minLength": 1
+              },
+              "adult_assistance": {
+                "type": "string",
+                "minLength": 1
+              },
+              "attention": {
+                "type": "string",
+                "minLength": 1
+              },
+              "before_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "after_state": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "step_id",
+              "title",
+              "uses",
+              "action",
+              "position_direction",
+              "completion_criteria",
+              "adult_assistance",
+              "attention",
+              "before_state",
+              "after_state"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "completion_checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "use_and_care": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "troubleshooting": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "problem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "solution": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "problem",
+              "solution"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "visual_contract": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "tutorial_id",
+        "tutorial_version",
+        "plan_snapshot",
+        "goal",
+        "overview",
+        "preprocessing",
+        "steps",
+        "completion_checks",
+        "use_and_care",
+        "troubleshooting",
+        "visual_contract"
+      ],
+      "additionalProperties": false
+    },
+    "image_job": {
+      "type": "object",
+      "properties": {
+        "image_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "live",
+            "demo"
+          ]
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tutorial_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tutorial_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "step_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "not_started",
+            "generating",
+            "ready",
+            "failed",
+            "needs_review"
+          ]
+        },
+        "asset_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alt_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issue": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "not_reviewed",
+            "passed",
+            "failed"
+          ]
+        },
+        "correction_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "image_id",
+        "mode",
+        "session_id",
+        "request_id",
+        "input_revision",
+        "plan_id",
+        "plan_version",
+        "tutorial_id",
+        "tutorial_version",
+        "step_id",
+        "prompt",
+        "status",
+        "asset_url",
+        "alt_text",
+        "issue",
+        "review_status",
+        "correction_count"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

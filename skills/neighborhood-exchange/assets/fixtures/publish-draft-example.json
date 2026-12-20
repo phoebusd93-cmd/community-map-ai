@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "neighborhood-exchange",
+  "intent": "publish_draft",
+  "material_card_id": "example-card-paperbox",
+  "card_version": 1,
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "ready",
+  "listing_draft": {
+    "title": "2 个带轻微折痕的纸盒",
+    "description": "2 个纸盒，边缘有轻微折痕，供邻里交换。",
+    "quantity_text": "2 个",
+    "condition_text": "边缘有轻微折痕",
+    "exchange_method": "社区内自取，具体方式待双方确认",
+    "public_area": "示例社区",
+    "visibility_scope": "community",
+    "valid_until": null,
+    "publication_status": "draft"
+  },
+  "matches": [],
+  "message_draft": null,
+  "questions": [],
+  "status_reason": null,
+  "requires_user_confirmation": true
+}

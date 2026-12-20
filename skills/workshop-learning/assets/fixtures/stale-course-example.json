@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "workshop-learning",
+  "mode": "step_help",
+  "course_ref": {"course_id": "example-course-paperbox", "course_version": "1", "updated_at": "2026-12-09T10:00:00+08:00"},
+  "enrollment_id": "example-enrollment-1",
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "stale_data",
+  "material_card_refs": [],
+  "preparation_items": [],
+  "step_answer": null,
+  "questions": [],
+  "status_reason": "应用中的课程已更新到新版本，当前步骤正文需要重新读取。",
+  "next_action": "刷新课程后继续当前步骤"
+}

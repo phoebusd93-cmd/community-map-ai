@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "circular-journey",
+  "material_card_id": "example-card-paperbox",
+  "card_version": 2,
+  "ledger_revision": 3,
+  "generated_at": "2026-12-09T12:00:00+08:00",
+  "result_status": "ready",
+  "outcome_event_id": "example-event-complete",
+  "journey_entries": [
+    {"event_id": "example-event-route", "event_type": "route_selected", "occurred_at": "2026-12-06T10:00:00+08:00", "summary": "为纸盒选择了社区工坊路线。", "source_record_id": "example-route-1"},
+    {"event_id": "example-event-enrolled", "event_type": "enrolled", "occurred_at": "2026-12-07T10:00:00+08:00", "summary": "报名记录已由应用确认。", "source_record_id": "example-enrollment-1"},
+    {"event_id": "example-event-complete", "event_type": "workshop_completed", "occurred_at": "2026-12-08T16:00:00+08:00", "summary": "工坊已核验纸盒参与制作完成。", "source_record_id": "example-workshop-record-1"}
+  ],
+  "private_story": "纸盒先选择了社区工坊路线，随后完成报名，并在工坊记录中确认制作完成。",
+  "share_scope": "community",
+  "share_text": "一个纸盒完成了社区工坊的制作旅程。成果记录已由工坊确认。",
+  "photo_caption_drafts": [{"asset_id": "example-photo-1", "caption": "纸盒制作成果照片，具体说明待用户确认。", "requires_confirmation": true}],
+  "questions": [],
+  "status_reason": null,
+  "requires_user_confirmation": true
+}
