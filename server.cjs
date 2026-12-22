@@ -15,7 +15,7 @@ if(!Number.isInteger(limit)||limit<1)throw Error('Invalid DAILY_LIMIT')
 const raw=(process.env.OPENAI_API_KEY||'').trim()
 const clean=raw.replace(/^OPENAI_API_KEY\s*=\s*/i,'').trim().replace(/^(['"])(.*)\1$/,'$2').trim().replace(/^Bearer\s+/i,'').trim()
 const key=/^sk-[!-~]{12,}$/.test(clean)&&!clean.includes('"')&&!clean.includes("'")?clean:''
-console.info('community-ai v6.2',!raw?'KEY_MISSING':!key?'KEY_FORMAT_INVALID':raw!==key?'KEY_WRAPPER_REMOVED':'KEY_PRESENT')
+console.info('community-ai v6.2.2',!raw?'KEY_MISSING':!key?'KEY_FORMAT_INVALID':raw!==key?'KEY_WRAPPER_REMOVED':'KEY_PRESENT')
 const imageModel=process.env.IMAGE_MODEL||'gpt-image-2.5-flare'
 const imageLimit=Number(process.env.IMAGE_DAILY_LIMIT||20)
 const guide=fs.readFileSync('skills/reuse-planning/references/image-prompt.md','utf8').split('## 备用')[0]
@@ -42,7 +42,7 @@ return send(200,{status:'ready',jpeg})
 let busy=0
 const server=http.createServer(async(req,res)=>{
 function send(s,v){res.writeHead(s,{'content-type':'application/json','cache-control':'no-store'});res.end(JSON.stringify(v))}
-if(req.url==='/health'&&req.method==='GET')return send(200,{service:'community-ai',version:'6.2',configured:!!key})
+if(req.url==='/health'&&req.method==='GET')return send(200,{service:'community-ai',version:'6.2.2',configured:!!key})
 if(!['/skill','/illustrate'].includes(req.url)||req.method!=='POST'||req.headers['content-type']!=='application/json')return send(404,{})
 if(!key)return send(503,{error:'not configured'})
 if(busy>=2)return send(429,{})
@@ -68,9 +68,12 @@ console.warn('OpenAI',r.status,reason,/^req_[a-zA-Z0-9]{8,64}$/.test(rid)?rid:''
 return send(r.status,{error:'upstream_error'})
 }
 const v=await r.json(),out=v.output?.flatMap(x=>x.content||[]).find(x=>x.type==='output_text')
-if(!out||v.status!=='completed')return send(502,{})
+if(!out||v.status!=='completed'){
+const error=v.output?.some(x=>x.content?.some(y=>y.type==='refusal'))?'refused':v.status==='incomplete'?'incomplete':'no_output'
+console.warn('skill',k,error,v.incomplete_details?.reason||'-')
+return send(502,{error})}
 send(200,{status:'completed',output:[{content:[{type:'output_text',text:out.text}]}]})
-}catch(e){send(e instanceof SyntaxError?400:502,{})}finally{busy--}
+}catch(e){const error=e.name==='TimeoutError'?'timeout':e instanceof SyntaxError?'invalid_json':'network';console.warn('relay',error);send(error==='timeout'?504:error==='invalid_json'?400:502,{error})}finally{busy--}
 })
 server.requestTimeout=45000
 server.listen(Number(process.env.PORT||8080),process.env.BIND||'127.0.0.1',()=>console.log('Community AI ready'))
